@@ -1,0 +1,19 @@
+
+1.
+Comando para correr el programa: streamlit run calculadora.py
+
+2.
+Librerias / dependencias instaladas:
+
+- streamlit        → interfaz web de la calculadora
+- plotly           → graficas interactivas 2D y 3D
+- sympy            → calculo simbolico (derivadas, integrales, raices, limites)
+- numpy            → calculo numerico y manejo de arreglos
+
+Comandos para instalar cada una de las Librerias:
+
+pip install streamlit
+pip install plotly
+pip install sympy
+pip install numpy
+

@@ -15,95 +15,129 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
 
-* { font-family: 'Inter', sans-serif; }
+* { font-family: 'Inter', sans-serif; box-sizing: border-box; }
 
-.stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
-    background: #080b14 !important;
+/* Sin scroll - todo en pantalla */
+html, body { overflow: hidden !important; height: 100vh !important; }
+
+.stApp, [data-testid="stAppViewContainer"] {
+    background: #ffffff !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+}
+[data-testid="stHeader"] { background: #ffffff !important; }
+
+/* Quitar padding excesivo del contenedor principal */
+[data-testid="stAppViewBlockContainer"] {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0 !important;
+    max-width: 100% !important;
 }
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #0d1117; }
-::-webkit-scrollbar-thumb { background: #1e2d3d; border-radius: 3px; }
+/* Scrollbar oculta */
+::-webkit-scrollbar { display: none; }
 
+/* Inputs */
 input[type="text"], input[type="number"] {
-    background: #0d1117 !important;
-    color: #e2e8f0 !important;
-    border: 1.5px solid #1e2d3d !important;
-    border-radius: 10px !important;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1.5px solid #e2e8f0 !important;
+    border-radius: 8px !important;
     font-family: 'JetBrains Mono', monospace !important;
-    font-size: 0.95rem !important;
+    font-size: 0.88rem !important;
 }
 input[type="text"]:focus, input[type="number"]:focus {
     border-color: #6366f1 !important;
-    box-shadow: 0 0 0 3px rgba(99,102,241,0.15) !important;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.2) !important;
 }
 
+/* Labels compactos */
 label {
-    color: #64748b !important;
-    font-size: 0.72rem !important;
+    color: #0f172a !important;
+    font-size: 0.68rem !important;
     font-weight: 700 !important;
     letter-spacing: 0.08em !important;
     text-transform: uppercase !important;
 }
 
+/* Boton */
 .stButton > button {
     background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
     color: #ffffff !important;
     border: none !important;
-    border-radius: 12px !important;
-    padding: 0.75rem 2rem !important;
-    font-size: 0.9rem !important;
+    border-radius: 10px !important;
+    padding: 0.6rem 1rem !important;
+    font-size: 0.85rem !important;
     font-weight: 700 !important;
-    letter-spacing: 0.04em !important;
     width: 100% !important;
-    box-shadow: 0 4px 15px rgba(99,102,241,0.25) !important;
-    transition: all 0.25s ease !important;
+    box-shadow: 0 3px 12px rgba(99,102,241,0.3) !important;
+    transition: all 0.2s ease !important;
 }
 .stButton > button:hover {
-    transform: translateY(-2px) !important;
-    box-shadow: 0 8px 25px rgba(99,102,241,0.4) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 20px rgba(99,102,241,0.4) !important;
 }
 
+/* Tarjetas */
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background: #0d1117 !important;
-    border: 1px solid #1e2d3d !important;
-    border-radius: 18px !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08) !important;
 }
 
+/* Tabs */
 [data-testid="stTabs"] button {
-    color: #334155 !important;
+    color: #1e293b !important;
     font-weight: 600 !important;
-    font-size: 0.9rem !important;
+    font-size: 0.85rem !important;
+    padding: 0.4rem 1rem !important;
 }
 [data-testid="stTabs"] button[aria-selected="true"] {
-    color: #818cf8 !important;
+    color: #6366f1 !important;
     border-bottom: 2px solid #6366f1 !important;
 }
-
-[data-testid="stSelectbox"] > div > div {
-    background: #0d1117 !important;
-    border: 1.5px solid #1e2d3d !important;
-    border-radius: 10px !important;
-    color: #e2e8f0 !important;
+[data-testid="stTabsTabPanel"] {
+    padding-top: 0.5rem !important;
 }
 
+/* Select */
+[data-testid="stSelectbox"] > div > div {
+    background: #f8fafc !important;
+    border: 1.5px solid #e2e8f0 !important;
+    border-radius: 8px !important;
+    color: #0f172a !important;
+}
+
+/* Number input buttons */
 [data-testid="stNumberInput"] button {
-    background: #1e2d3d !important;
+    background: #e2e8f0 !important;
     border: none !important;
-    color: #94a3b8 !important;
+    color: #0f172a !important;
     border-radius: 6px !important;
 }
 
+/* Toggle */
+[data-testid="stToggle"] label { text-transform: none !important; font-size: 0.8rem !important; color: #0f172a !important; }
+
+/* Slider */
+[data-testid="stSlider"] { padding: 0 !important; }
+
+/* Ocultar elementos innecesarios */
 #MainMenu, footer, [data-testid="stToolbar"],
 [data-testid="collapsedControl"] { display: none !important; }
 
-hr { border-color: #1e2d3d !important; }
-
+/* Alertas */
 [data-testid="stAlert"] {
-    background: rgba(99,102,241,0.08) !important;
-    border: 1px solid rgba(99,102,241,0.2) !important;
-    border-radius: 12px !important;
-    color: #a5b4fc !important;
+    background: rgba(99,102,241,0.05) !important;
+    border: 1px solid rgba(99,102,241,0.15) !important;
+    border-radius: 10px !important;
+    color: #4f46e5 !important;
+}
+
+/* Reducir gap entre elementos */
+[data-testid="stVerticalBlock"] > [data-testid="stVerticalBlockBorderWrapper"] {
+    margin-bottom: 0.5rem !important;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -119,9 +153,14 @@ SYMPY_LOCALS = {
 }
 
 COLORSCALES = {
-    "Plasma": "Plasma", "Viridis": "Viridis", "Magma": "Magma",
-    "Turbo": "Turbo", "Sunset": "Sunset", "Inferno": "Inferno",
-    "RdBu (bicolor)": "RdBu", "Electric": "Electric",
+    "Arcoiris (Jet)": "Jet",
+    "Turbo": "Turbo",
+    "Plasma": "Plasma",
+    "Viridis": "Viridis",
+    "Magma": "Magma",
+    "Inferno": "Inferno",
+    "RdBu (bicolor)": "RdBu",
+    "Electric": "Electric",
 }
 
 COLORES_CURVA = {
@@ -135,23 +174,23 @@ COLORES_CURVA = {
 
 #===========HELPERS HTML====================
 def badge(texto):
-    return (f'<p style="color:#6366f1;font-size:0.7rem;font-weight:700;'
-            f'letter-spacing:0.12em;text-transform:uppercase;margin:0 0 0.6rem 0;">'
+    return (f'<p style="color:#6366f1;font-size:0.68rem;font-weight:700;'
+            f'letter-spacing:0.12em;text-transform:uppercase;margin:0 0 0.4rem 0;">'
             f'{texto}</p>')
 
 def fila_res(label, valor, color):
     return (f'<div style="display:flex;justify-content:space-between;align-items:center;'
-            f'padding:0.55rem 0;border-bottom:1px solid #0f172a;">'
-            f'<span style="color:#475569;font-size:0.82rem;">{label}</span>'
+            f'padding:0.35rem 0;border-bottom:1px solid #f1f5f9;">'
+            f'<span style="color:#0f172a;font-size:0.78rem;">{label}</span>'
             f'<span style="color:{color};font-family:JetBrains Mono,monospace;'
-            f'font-weight:600;font-size:0.82rem;max-width:55%;text-align:right;'
+            f'font-weight:600;font-size:0.78rem;max-width:55%;text-align:right;'
             f'word-break:break-all;">{valor}</span></div>')
 
 def chip(texto):
-    return (f'<span style="display:inline-block;background:rgba(251,113,133,0.1);'
-            f'color:#fb7185;border:1px solid rgba(251,113,133,0.3);'
-            f'border-radius:20px;padding:0.2rem 1rem;margin:0.15rem;'
-            f'font-family:JetBrains Mono,monospace;font-size:0.85rem;">{texto}</span>')
+    return (f'<span style="display:inline-block;background:rgba(99,102,241,0.08);'
+            f'color:#6366f1;border:1px solid rgba(99,102,241,0.2);'
+            f'border-radius:20px;padding:0.15rem 0.8rem;margin:0.1rem;'
+            f'font-family:JetBrains Mono,monospace;font-size:0.8rem;">{texto}</span>')
 
 
 #==========LOGICA MATEMATICA=======================
@@ -229,119 +268,118 @@ def plot_2d(expr_sympy, xmin, xmax, mostrar_deriv, mostrar_area, color_nombre):
         except Exception:
             pass
 
-    fig.add_hline(y=0, line_color='#1e293b', line_width=1.5)
-    fig.add_vline(x=0, line_color='#1e293b', line_width=1.5)
+    fig.add_hline(y=0, line_color='#e2e8f0', line_width=1.5)
+    fig.add_vline(x=0, line_color='#e2e8f0', line_width=1.5)
 
     fig.update_layout(
-        paper_bgcolor='#080b14', plot_bgcolor='#0a0e1a',
-        font=dict(color='#94a3b8', family='JetBrains Mono', size=11),
-        xaxis=dict(gridcolor='#0f172a', zerolinecolor='#1e293b',
-                   title=dict(text='x', font=dict(color='#475569', size=12)),
-                   tickfont=dict(color='#334155')),
-        yaxis=dict(gridcolor='#0f172a', zerolinecolor='#1e293b',
-                   title=dict(text='f(x)', font=dict(color='#475569', size=12)),
-                   tickfont=dict(color='#334155')),
-        legend=dict(bgcolor='rgba(8,11,20,0.9)', bordercolor='#1e2d3d',
-                    borderwidth=1, font=dict(color='#94a3b8', size=12), x=0.01, y=0.99),
+        paper_bgcolor='#ffffff', plot_bgcolor='#f8fafc',
+        font=dict(color='#64748b', family='JetBrains Mono', size=11),
+        xaxis=dict(gridcolor='#f1f5f9', zerolinecolor='#e2e8f0',
+                   title=dict(text='x', font=dict(color='#94a3b8', size=11)),
+                   tickfont=dict(color='#94a3b8')),
+        yaxis=dict(gridcolor='#f1f5f9', zerolinecolor='#e2e8f0',
+                   title=dict(text='f(x)', font=dict(color='#94a3b8', size=11)),
+                   tickfont=dict(color='#94a3b8')),
+        legend=dict(bgcolor='rgba(255,255,255,0.9)', bordercolor='#e2e8f0',
+                    borderwidth=1, font=dict(color='#475569', size=11), x=0.01, y=0.99),
         hovermode='x unified',
-        hoverlabel=dict(bgcolor='#0d1117', bordercolor='#1e2d3d',
-                        font=dict(color='#e2e8f0', size=12)),
-        margin=dict(l=50, r=20, t=30, b=50),
-        height=480,
+        hoverlabel=dict(bgcolor='#ffffff', bordercolor='#e2e8f0',
+                        font=dict(color='#1e293b', size=11)),
+        margin=dict(l=40, r=15, t=20, b=40),
+        height=360,
     )
     return fig
 
 
-def plot_3d(fxy_str, xmin, xmax, ymin, ymax, res, colorscale, opacidad, contornos):
+def plot_3d(fxy_str, xmin, xmax, ymin, ymax, res, colorscale, opacidad):
     x_s, y_s = sp.symbols('x y')
     try:
-        expr = sp.sympify(fxy_str, locals={**SYMPY_LOCALS, 'y': y_s})
+        expr = sp.sympify(fxy_str, locals={**SYMPY_LOCALS, 'x': x_s, 'y': y_s})
         f_num = sp.lambdify((x_s, y_s), expr, modules=['numpy'])
 
         xs = np.linspace(xmin, xmax, res)
         ys = np.linspace(ymin, ymax, res)
         X, Y = np.meshgrid(xs, ys)
         try:
-            Z = np.array(f_num(X, Y), dtype=float)
-            Z = np.where(np.abs(Z) > 1e6, np.nan, Z)
-        except Exception:
-            return "error"
+            with np.errstate(all='ignore'):
+                Z = f_num(X, Y)
+            Z = np.array(Z, dtype=complex)
+            Z = np.where(np.isfinite(Z) & (np.abs(Z.imag) < 1e-9), Z.real.astype(float), np.nan)
+            Z = np.where(np.abs(Z) > 1e6, np.nan, Z).astype(float)
+        except Exception as e:
+            print(f"ERROR Z: {e}")
+            return f"error_z:{e}"
 
         fig = go.Figure()
 
-        surf_kwargs = dict(
+        fig.add_trace(go.Surface(
             x=X, y=Y, z=Z,
             colorscale=colorscale,
             opacity=opacidad,
-            lighting=dict(ambient=0.6, diffuse=0.85, specular=0.5,
-                          roughness=0.4, fresnel=0.3),
-            lightposition=dict(x=1500, y=1500, z=1000),
+            # Malla visible sobre la superficie (estilo CalcPlot3D)
+            contours=dict(
+                x=dict(show=True, color='rgba(0,0,0,0.20)', width=1),
+                y=dict(show=True, color='rgba(0,0,0,0.20)', width=1),
+                z=dict(show=False),
+            ),
+            lighting=dict(ambient=0.8, diffuse=0.8, specular=0.1,
+                          roughness=0.8, fresnel=0.1),
+            lightposition=dict(x=500, y=500, z=2000),
             showscale=True,
             colorbar=dict(
-                thickness=12, len=0.65,
-                bgcolor='rgba(8,11,20,0.5)',
-                bordercolor='#1e2d3d',
-                tickfont=dict(color='#475569', size=10, family='JetBrains Mono'),
-                title=dict(text='z', font=dict(color='#6366f1', size=11)),
+                thickness=14, len=0.6,
+                bgcolor='rgba(255,255,255,0.9)',
+                bordercolor='#cccccc',
+                tickfont=dict(color='#333333', size=10),
+                title=dict(text='z', font=dict(color='#333', size=11)),
             ),
-            hovertemplate='<b>x</b>=%{x:.2f}  <b>y</b>=%{y:.2f}  <b>z</b>=%{z:.3f}<extra></extra>',
+            hovertemplate='x=%{x:.2f}  y=%{y:.2f}  z=%{z:.3f}<extra></extra>',
+        ))
+
+        ax_style = dict(
+            backgroundcolor='rgba(240,240,240,0.6)',
+            gridcolor='rgba(100,100,100,0.3)',
+            gridwidth=1,
+            zerolinecolor='rgba(0,0,0,0.4)',
+            showbackground=True,
+            tickfont=dict(color='#444', size=9),
+            linecolor='#888',
+            linewidth=2,
         )
-
-        if contornos:
-            zlo, zhi = float(np.nanmin(Z)), float(np.nanmax(Z))
-            surf_kwargs['contours'] = dict(
-                z=dict(show=True, usecolorscale=True,
-                       start=zlo, end=zhi, size=(zhi - zlo) / 18,
-                       project=dict(z=True), width=1.5),
-            )
-
-        fig.add_trace(go.Surface(**surf_kwargs))
 
         fig.update_layout(
-            paper_bgcolor='#080b14',
+            paper_bgcolor='#ffffff',
             scene=dict(
-                bgcolor='#080b14',
-                xaxis=dict(backgroundcolor='#0a0e1a', gridcolor='#1e2d3d',
-                           zerolinecolor='#1e293b',
-                           tickfont=dict(color='#334155', size=9, family='JetBrains Mono'),
-                           title=dict(text='X', font=dict(color='#6366f1', size=12))),
-                yaxis=dict(backgroundcolor='#0a0e1a', gridcolor='#1e2d3d',
-                           zerolinecolor='#1e293b',
-                           tickfont=dict(color='#334155', size=9, family='JetBrains Mono'),
-                           title=dict(text='Y', font=dict(color='#6366f1', size=12))),
-                zaxis=dict(backgroundcolor='#0a0e1a', gridcolor='#1e2d3d',
-                           zerolinecolor='#1e293b',
-                           tickfont=dict(color='#334155', size=9, family='JetBrains Mono'),
-                           title=dict(text='Z = f(x,y)', font=dict(color='#8b5cf6', size=12))),
-                camera=dict(eye=dict(x=1.5, y=1.5, z=1.0), up=dict(x=0, y=0, z=1)),
+                bgcolor='#ffffff',
+                xaxis=dict(**ax_style, title=dict(text='X', font=dict(color='#333', size=12))),
+                yaxis=dict(**ax_style, title=dict(text='Y', font=dict(color='#333', size=12))),
+                zaxis=dict(**ax_style, title=dict(text='Z', font=dict(color='#333', size=12))),
+                camera=dict(eye=dict(x=1.6, y=1.6, z=1.2), up=dict(x=0, y=0, z=1)),
                 aspectmode='auto',
             ),
-            margin=dict(l=0, r=0, t=20, b=0),
-            height=550,
-            hoverlabel=dict(bgcolor='#0d1117', bordercolor='#1e2d3d',
-                            font=dict(color='#e2e8f0', size=12)),
+            margin=dict(l=0, r=0, t=10, b=0),
+            height=480,
+            hoverlabel=dict(bgcolor='#ffffff', bordercolor='#cccccc',
+                            font=dict(color='#1e293b', size=11)),
         )
         return fig
-    except Exception:
-        return "error"
+    except Exception as e:
+        print(f"ERROR 3D: {e}")
+        return f"error_outer:{e}"
 
 
 #=================HEADER============================
 st.markdown("""
 <div style="
     text-align:center;
-    padding:2.5rem 0 1.8rem 0;
-    background:radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.1) 0%, transparent 65%);
+    padding:0.8rem 0 0.6rem 0;
+    border-bottom:1px solid #c8d0db;
+    margin-bottom:0.4rem;
 ">
-  <div style="
-      display:inline-block;
-      font-size:2.6rem; font-weight:800; letter-spacing:-0.03em; line-height:1;
-      background:linear-gradient(135deg,#818cf8 0%,#a78bfa 50%,#38bdf8 100%);
-      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
-  ">CalcGraf Pro</div>
-  <p style="color:#1e3a5f;font-size:0.78rem;margin:0.5rem 0 0 0;letter-spacing:0.15em;font-weight:600;">
-      CALCULADORA GRAFICADORA AVANZADA &nbsp;·&nbsp; 2D &amp; 3D
-  </p>
+  <span style="font-size:1.6rem;font-weight:800;letter-spacing:-0.02em;color:#1e293b;">Calc</span><span style="font-size:1.6rem;font-weight:800;color:#6366f1;">Graf</span><span style="font-size:1.6rem;font-weight:800;letter-spacing:-0.02em;color:#1e293b;"> Pro</span>
+  <span style="color:#1e293b;font-size:0.68rem;margin-left:1rem;letter-spacing:0.18em;font-weight:600;vertical-align:middle;text-transform:uppercase;">
+      CALCULADORA 2D &amp; 3D
+  </span>
 </div>
 """, unsafe_allow_html=True)
 
@@ -363,10 +401,10 @@ with tab2d:
                 label_visibility="collapsed", key="fx2d",
             )
             st.markdown("""
-            <p style="color:#1e3a5f;font-size:0.72rem;margin:0.4rem 0 0 0;line-height:1.7;">
-            <code style="background:#080b14;color:#2d4a6b;padding:1px 5px;border-radius:3px;">x**2</code> potencia &nbsp;
-            <code style="background:#080b14;color:#2d4a6b;padding:1px 5px;border-radius:3px;">2*x</code> multiplicar<br>
-            <code style="background:#080b14;color:#2d4a6b;padding:1px 5px;border-radius:3px;">sin cos tan exp log sqrt</code>
+            <p style="color:#0f172a;font-size:0.72rem;margin:0.4rem 0 0 0;line-height:1.7;">
+            <code style="background:#f1f5f9;color:#6366f1;padding:1px 5px;border-radius:3px;">x**2</code> potencia &nbsp;
+            <code style="background:#f1f5f9;color:#6366f1;padding:1px 5px;border-radius:3px;">2*x</code> multiplicar<br>
+            <code style="background:#f1f5f9;color:#6366f1;padding:1px 5px;border-radius:3px;">sin cos tan exp log sqrt</code>
             </p>""", unsafe_allow_html=True)
 
         with st.container(border=True):
@@ -398,15 +436,15 @@ with tab2d:
                     fig = plot_2d(res["expr"], xmin2d, xmax2d,
                                   mostrar_deriv, mostrar_area, color_curva)
                     if fig:
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, width='stretch')
 
                     with st.container(border=True):
                         st.markdown(badge("Analisis"), unsafe_allow_html=True)
                         _, r_rgb, g_rgb, b_rgb = COLORES_CURVA[color_curva]
                         st.markdown(
-                            f'<p style="font-size:1.7rem;font-weight:800;'
+                            f'<p style="font-size:1.4rem;font-weight:800;'
                             f'color:rgba({r_rgb},{g_rgb},{b_rgb},1);'
-                            f'font-family:JetBrains Mono,monospace;margin:0.3rem 0 1rem 0;">'
+                            f'font-family:JetBrains Mono,monospace;margin:0.2rem 0 0.6rem 0;">'
                             f'f(x) = {res["simplificada"]}</p>',
                             unsafe_allow_html=True,
                         )
@@ -440,11 +478,11 @@ with tab3d:
                 label_visibility="collapsed", key="fxy3d",
             )
             st.markdown("""
-            <p style="color:#1e3a5f;font-size:0.72rem;margin:0.4rem 0 0 0;line-height:1.9;">
-            <code style="background:#080b14;color:#2d4a6b;padding:1px 5px;border-radius:3px;">sin(x)*cos(y)</code><br>
-            <code style="background:#080b14;color:#2d4a6b;padding:1px 5px;border-radius:3px;">x**2 - y**2</code><br>
-            <code style="background:#080b14;color:#2d4a6b;padding:1px 5px;border-radius:3px;">exp(-(x**2+y**2))</code><br>
-            <code style="background:#080b14;color:#2d4a6b;padding:1px 5px;border-radius:3px;">sin(sqrt(x**2+y**2))</code>
+            <p style="color:#0f172a;font-size:0.72rem;margin:0.4rem 0 0 0;line-height:1.9;">
+            <code style="background:#f1f5f9;color:#6366f1;padding:1px 5px;border-radius:3px;">sin(x)*cos(y)</code><br>
+            <code style="background:#f1f5f9;color:#6366f1;padding:1px 5px;border-radius:3px;">x**2 - y**2</code><br>
+            <code style="background:#f1f5f9;color:#6366f1;padding:1px 5px;border-radius:3px;">exp(-(x**2+y**2))</code><br>
+            <code style="background:#f1f5f9;color:#6366f1;padding:1px 5px;border-radius:3px;">sin(sqrt(x**2+y**2))</code>
             </p>""", unsafe_allow_html=True)
 
         with st.container(border=True):
@@ -460,9 +498,8 @@ with tab3d:
 
         with st.container(border=True):
             st.markdown(badge("Estilo Visual"), unsafe_allow_html=True)
-            escala     = st.selectbox("Escala de color", list(COLORSCALES.keys()), key="escala3d")
-            opacidad   = st.slider("Opacidad", 0.3, 1.0, 0.92, step=0.02)
-            contornos  = st.toggle("Contornos proyectados en la base", value=True)
+            escala    = st.selectbox("Escala de color", list(COLORSCALES.keys()), key="escala3d")
+            opacidad  = st.slider("Opacidad", 0.3, 1.0, 0.92, step=0.02)
 
         st.button("Graficar Superficie 3D", key="btn3d")
 
@@ -473,20 +510,20 @@ with tab3d:
             else:
                 fig3d = plot_3d(
                     fxy_str, xmin3d, xmax3d, ymin3d, ymax3d,
-                    resolucion, COLORSCALES[escala], opacidad, contornos,
+                    resolucion, COLORSCALES[escala], opacidad,
                 )
-                if fig3d == "error":
-                    st.error("Error en la funcion. Revisa la sintaxis.")
+                if isinstance(fig3d, str) and fig3d.startswith("error"):
+                    st.error(f"Error: {fig3d}")
                     st.info("Usa `x**2`, `y**2`, `sin(x)`, `cos(y)`, `sqrt(x**2+y**2)`, etc.")
                 else:
-                    st.plotly_chart(fig3d, use_container_width=True)
+                    st.plotly_chart(fig3d, width='stretch')
 
                     # Derivadas parciales
                     with st.container(border=True):
                         st.markdown(badge("Derivadas Parciales"), unsafe_allow_html=True)
                         x_s, y_s = sp.symbols('x y')
                         try:
-                            expr_s = sp.sympify(fxy_str, locals={**SYMPY_LOCALS, 'y': y_s})
+                            expr_s = sp.sympify(fxy_str, locals={**SYMPY_LOCALS, 'x': x_s, 'y': y_s})
                             dx = str(sp.simplify(sp.diff(expr_s, x_s)))
                             dy = str(sp.simplify(sp.diff(expr_s, y_s)))
                         except Exception:
@@ -496,15 +533,8 @@ with tab3d:
                         st.markdown(fila_res("∂f/∂y — Derivada parcial en y", dy, "#34d399"), unsafe_allow_html=True)
 
                         st.markdown("""
-                        <p style="color:#1e3a5f;font-size:0.72rem;text-align:center;margin:1rem 0 0 0;letter-spacing:0.05em;">
+                        <p style="color:#0f172a;font-size:0.72rem;text-align:center;margin:1rem 0 0 0;letter-spacing:0.05em;">
                         🖱 Arrastra para rotar &nbsp;·&nbsp; Scroll para zoom &nbsp;·&nbsp; Doble clic para resetear vista
                         </p>""", unsafe_allow_html=True)
 
 
-#==============================Pie=======================
-st.markdown("<div style='height:2rem;'></div>", unsafe_allow_html=True)
-st.markdown(
-    '<p style="text-align:center;color:#1e2d3d;font-size:0.72rem;letter-spacing:0.1em;">'
-    'CALCGRAF PRO &nbsp;·&nbsp; STREAMLIT + SYMPY + PLOTLY</p>',
-    unsafe_allow_html=True,
-)
